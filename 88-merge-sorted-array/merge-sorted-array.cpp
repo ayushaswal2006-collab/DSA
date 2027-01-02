@@ -1,19 +1,17 @@
 class Solution {
 public:
     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        for(int i=0;i<n;i++){
-            nums1[m+i]=nums2[i];
-        }
-        for(int i=0;i<m+n;i++){
-            for(int j=0;j<m+n-i-1;j++){
-                if(nums1[j]>=nums1[j+1]){
-                    int t=nums1[j];
-                    nums1[j]=nums1[j+1];
-                    nums1[j+1]=t;
-                }
+        int i=m-1,j=n-1,k=m+n-1;
+        while(j>=0){
+            if(i>=0 && nums1[i]>nums2[j]){
+                nums1[k]=nums1[i];
+                i--;
             }
+            else{
+                nums1[k]=nums2[j];
+                j--;
+            }
+            k--;
         }
-        for(auto i:nums1)
-        cout<<i;
     }
 };
